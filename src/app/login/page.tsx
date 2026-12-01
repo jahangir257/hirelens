@@ -31,7 +31,7 @@ export default function Login() {
     <div className="hl-login">
       <div className="hl-login-art">
         <div className="hl-logo text-white mb-4" style={{ color: "#fff" }}><span className="hl-logo-mark" style={{ background: "#fff", color: "#00ABE4" }}><i className="bi bi-bullseye" /></span>HireLens</div>
-        <h1 className="mb-3">Hire with evidence,<br />decide with confidence.</h1>
+        <h1 className="mb-3">Hire with evidences,<br />decide with confidence.</h1>
         <ul className="p-0 mt-3">
           <li><i className="bi bi-check2-circle me-2" />Rank candidates against each job</li>
           <li><i className="bi bi-check2-circle me-2" />Every match backed by quotes from the resume</li>
