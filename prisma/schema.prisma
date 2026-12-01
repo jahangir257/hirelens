@@ -1,0 +1,124 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+enum Role {
+  ADMIN
+  HR
+  HIRING_MANAGER
+}
+
+enum ResumeStatus {
+  PENDING
+  PROCESSING
+  READY
+  FAILED
+}
+
+enum DecisionStatus {
+  SHORTLISTED
+  ON_HOLD
+  NOT_PROCEEDING
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(HR)
+  createdAt    DateTime @default(now())
+  resumes      Resume[]
+  jobs         Job[]
+}
+
+model Resume {
+  id            String       @id @default(cuid())
+  fileName      String
+  rawText       String
+  candidateName String?
+  email         String?
+  headline      String?
+  skills        String[]
+  status        ResumeStatus @default(PENDING)
+  error         String?
+  uploadedById  String
+  uploadedBy    User         @relation(fields: [uploadedById], references: [id])
+  createdAt     DateTime     @default(now())
+  chunks        Chunk[]
+  matches       Match[]
+  jobLinks      JobResume[]
+}
+
+model Chunk {
+  id        String                      @id
+  resumeId  String
+  resume    Resume                      @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+  idx       Int
+  content   String
+  embedding Unsupported("vector(768)")?
+  createdAt DateTime                    @default(now())
+
+  @@index([resumeId])
+}
+
+model Job {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  createdById String
+  createdBy   User     @relation(fields: [createdById], references: [id])
+  createdAt   DateTime @default(now())
+  requiredSkills  String[] @default([])
+  preferredSkills String[] @default([])
+  minYears        Float?
+  matches     Match[]
+  applicants  JobResume[]
+}
+
+model JobResume {
+  id       String   @id @default(cuid())
+  jobId    String
+  job      Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  resumeId String
+  resume   Resume   @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+  addedAt  DateTime @default(now())
+
+  @@unique([jobId, resumeId])
+  @@index([resumeId])
+}
+
+model Match {
+  id             String          @id @default(cuid())
+  jobId          String
+  job            Job             @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  resumeId       String
+  resume         Resume          @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+  score          Float
+  retrievalScore Float
+  summary        String
+  evidence       Json
+  gaps           Json
+  matchedSkills   String[] @default([])
+  missingSkills   String[] @default([])
+  preferredMatched String[] @default([])
+  skillScore      Float    @default(0)
+  experienceYears Float?
+  meetsExperience Boolean?
+  skillsMatched   Boolean  @default(true)
+  decision       DecisionStatus?
+  decisionNote   String?
+  decidedById    String?
+  decidedByName  String?
+  decidedAt      DateTime?
+  updatedAt      DateTime        @updatedAt
+
+  @@unique([jobId, resumeId])
+}
