@@ -1,3 +1,4 @@
+
 name: HireLens Docker CI/CD
 
 on:
@@ -11,8 +12,8 @@ permissions:
   packages: write
 
 jobs:
-  build-and-push:
-    name: Build and Publish Docker Image
+  build-and-deploy:
+    name: Build, Push and Deploy HireLens
     runs-on: ubuntu-latest
 
     steps:
@@ -29,7 +30,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and Push Image
+      - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -37,3 +38,16 @@ jobs:
           tags: |
             ghcr.io/jahangir257/hirelens:latest
             ghcr.io/jahangir257/hirelens:${{ github.sha }}
+
+      - name: Deploy to VPS through SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT }}
+          script: |
+            cd /var/www/html/hirelens
+            docker compose pull
+            docker compose up -d
+            docker image prune -f
