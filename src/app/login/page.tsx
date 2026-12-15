@@ -30,14 +30,20 @@ export default function Login() {
   return (
     <div className="hl-login">
       <div className="hl-login-art">
-        <div className="hl-logo text-white mb-4" style={{ color: "#fff" }}><span className="hl-logo-mark" style={{ background: "#fff", color: "#00ABE4" }}><i className="bi bi-bullseye" /></span>HireLens</div>
-        <h1 className="mb-3">Hire with evidences,<br />decide with confidence.</h1>
-        <ul className="p-0 mt-3">
-          <li><i className="bi bi-check2-circle me-2" />Rank candidates against each job</li>
-          <li><i className="bi bi-check2-circle me-2" />Every match backed by quotes from the resume</li>
-          <li><i className="bi bi-check2-circle me-2" />Ask natural-language questions</li>
-          <li><i className="bi bi-check2-circle me-2" />Humans decide — nobody is auto-rejected</li>
-        </ul>
+        <div className="flex-fill flex-column justify-content-center d-flex">
+          <div className="hl-logo mb-4"><span className="hl-logo-mark"><i className="bi bi-bullseye" /></span>HireLens</div>
+          <h1 className="mb-3">Hire with evidences,<br />decide with confidence.</h1>
+          <ul className="p-0 mt-3">
+            <li><i className="bi bi-check2-circle me-2" />Rank candidates against each job</li>
+            <li><i className="bi bi-check2-circle me-2" />Every match backed by quotes from the resume</li>
+            <li><i className="bi bi-check2-circle me-2" />Ask natural-language questions</li>
+            <li><i className="bi bi-check2-circle me-2" />Humans decide — nobody is auto-rejected</li>
+          </ul>
+        </div>
+        <div className="powered-by">
+          <span>Powered by - </span>
+          <a href="https://www.webguru-india.com/" target="_blank">Webguru Infosystems Pvt. Ltd.</a>
+      </div>
       </div>
       <div className="hl-login-form">
         <form onSubmit={submit} noValidate style={{ width: "100%", maxWidth: 380 }}>

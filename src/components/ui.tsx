@@ -177,7 +177,7 @@ export function Empty({ icon, title, text, action }: { icon: string; title: stri
 }
 
 export function Loading({ text = "Loading…" }: { text?: string }) {
-  return <div className="hl-empty"><div className="spinner-border text-primary" /><p className="mt-3 mb-0">{text}</p></div>;
+  return <div className="hl-empty"><div className="spinner-border primary-loader" /><p className="mt-3 mb-0">{text}</p></div>;
 }
 
 export function FieldError({ msg }: { msg?: string }) {

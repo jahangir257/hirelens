@@ -49,7 +49,7 @@ export default async function Home() {
       <div className="row g-3">
         <div className="col-lg-6">
           <div className="hl-card hl-card-pad h-100">
-            <div className="d-flex justify-content-between mb-2"><h5 className="mb-0">Recent jobs</h5><Link href="/jobs">View all</Link></div>
+            <div className="d-flex justify-content-between mb-2"><h5 className="mb-0">Recent jobs</h5><Link className="btn-link" href="/jobs">View all</Link></div>
             {recentJobs.length === 0 && <p className="text-muted mb-0">No jobs yet.</p>}
             {recentJobs.map((j) => (
               <Link key={j.id} href={`/jobs/${j.id}`} className="d-flex justify-content-between align-items-center py-2 border-top text-reset">

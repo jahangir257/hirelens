@@ -187,7 +187,7 @@ export default function Resumes() {
                           size={38}
                         />
                         <div>
-                          <Link href={`/resumes/${r.id}`}>
+                          <Link className="user-name" href={`/resumes/${r.id}`}>
                             {r.candidateName || r.fileName}
                           </Link>
                           <div className="small text-muted">
