@@ -26,7 +26,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="hl-shell">
       <aside className={`hl-sidebar ${open ? "open" : ""}`}>
-        <Link href="/" className="hl-logo"><span className="hl-logo-mark"><i className="bi bi-bullseye" /></span>HireLens</Link>
+        <Link href="/" className="hl-logo">
+          <span className="hl-logo-mark">
+            <i className="bi bi-bullseye" />
+          </span>
+          <div className="logotextouter">
+            <span className="logotext">HireLens</span>
+            <p>By Webguru Infosystems</p>
+          </div>
+        </Link>
         <nav className="hl-nav-list">
           {items.map((n) => (
             <Link key={n.href} href={n.href} className={`hl-nav-item ${active(n.href) ? "active" : ""}`}>

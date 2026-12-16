@@ -31,7 +31,15 @@ export default function Login() {
     <div className="hl-login">
       <div className="hl-login-art">
         <div className="flex-fill flex-column justify-content-center d-flex">
-          <div className="hl-logo mb-4"><span className="hl-logo-mark"><i className="bi bi-bullseye" /></span>HireLens</div>
+          <div className="hl-logo mb-4">
+            <span className="hl-logo-mark">
+              <i className="bi bi-bullseye" />
+            </span>
+            <div className="logotextouter">
+              <span className="logotext">HireLens</span>
+              <p>By Webguru Infosystems</p>
+            </div>
+          </div>
           <h1 className="mb-3">Hire with evidences,<br />decide with confidence.</h1>
           <ul className="p-0 mt-3">
             <li><i className="bi bi-check2-circle me-2" />Rank candidates against each job</li>
@@ -40,13 +48,22 @@ export default function Login() {
             <li><i className="bi bi-check2-circle me-2" />Humans decide — nobody is auto-rejected</li>
           </ul>
         </div>
-        <div className="powered-by">
+        <div className="powered-by d-none">
           <span>Powered by - </span>
           <a href="https://www.webguru-india.com/" target="_blank">Webguru Infosystems Pvt. Ltd.</a>
-      </div>
+        </div>
       </div>
       <div className="hl-login-form">
         <form onSubmit={submit} noValidate style={{ width: "100%", maxWidth: 380 }}>
+          <div className="hl-logo mb-4 d-flex d-lg-none">
+            <span className="hl-logo-mark">
+              <i className="bi bi-bullseye" />
+            </span>
+            <div className="logotextouter">
+              <span className="logotext">HireLens</span>
+              <p>By Webguru Infosystems</p>
+            </div>
+          </div>
           <h2 className="mb-1">Welcome back</h2>
           <p className="text-muted mb-4">Sign in to your workspace</p>
           <div className="mb-3">
