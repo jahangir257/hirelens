@@ -4,6 +4,13 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { FieldError } from "@/components/ui";
 
+const DEMO_PASSWORD = "Test@123";
+const DEMO_USERS = [
+  { role: "Admin", email: "admin@hirelens.local", icon: "bi-shield-lock" },
+  { role: "HR", email: "hr@hirelens.local", icon: "bi-people" },
+  { role: "Manager", email: "manager@hirelens.local", icon: "bi-briefcase" },
+];
+
 export default function Login() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -11,6 +18,12 @@ export default function Login() {
   const [show, setShow] = useState(false);
   const [errs, setErrs] = useState<{ email?: string; password?: string; form?: string }>({});
   const [busy, setBusy] = useState(false);
+
+  function fillDemo(demoEmail: string) {
+    setEmail(demoEmail);
+    setPassword(DEMO_PASSWORD);
+    setErrs({});
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -50,7 +63,7 @@ export default function Login() {
         </div>
         <div className="powered-by d-none">
           <span>Powered by - </span>
-          <a href="https://www.webguru-india.com/" target="_blank">Webguru Infosystems Pvt. Ltd.</a>
+          <a href="https://www.webguru-india.com/" target="_blank" rel="noreferrer">Webguru Infosystems Pvt. Ltd.</a>
         </div>
       </div>
       <div className="hl-login-form">
@@ -81,6 +94,24 @@ export default function Login() {
           </div>
           {errs.form && <div className="alert alert-danger py-2"><i className="bi bi-exclamation-triangle me-2" />{errs.form}</div>}
           <button className="btn btn-primary w-100 py-2" disabled={busy}>{busy ? <><span className="spinner-border spinner-border-sm me-2" />Signing in…</> : "Sign in"}</button>
+
+          <div className="mt-4">
+            <p className="text-muted small text-center mb-2">Demo logins (click to fill)</p>
+            <div className="d-flex gap-2">
+              {DEMO_USERS.map((u) => (
+                <button
+                  key={u.role}
+                  type="button"
+                  className={`btn btn-sm flex-fill ${email === u.email ? "btn-primary" : "btn-outline-secondary"}`}
+                  onClick={() => fillDemo(u.email)}
+                  disabled={busy}
+                >
+                  <i className={`bi ${u.icon} me-1`} />
+                  {u.role}
+                </button>
+              ))}
+            </div>
+          </div>
         </form>
       </div>
     </div>
