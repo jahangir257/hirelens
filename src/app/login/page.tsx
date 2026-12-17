@@ -68,7 +68,7 @@ export default function Login() {
       </div>
       <div className="hl-login-form">
         <form onSubmit={submit} noValidate style={{ width: "100%", maxWidth: 380 }}>
-          <div className="hl-logo mb-4 d-flex d-lg-none">
+          <div className="hl-logo mb-3 d-flex d-lg-none">
             <span className="hl-logo-mark">
               <i className="bi bi-bullseye" />
             </span>
@@ -78,7 +78,24 @@ export default function Login() {
             </div>
           </div>
           <h2 className="mb-1">Welcome back</h2>
-          <p className="text-muted mb-4">Sign in to your workspace</p>
+          <p className="text-muted mb-2">Sign in to your workspace</p>
+          <div className="mb-2">
+            <p className="text-muted small mb-2">Demo logins (click to fill)</p>
+              <div className="d-inline-flex demo-tabs">
+                {DEMO_USERS.map((u) => (
+                  <button
+                    key={u.role}
+                    type="button"
+                    className={`btn btn-sm flex-fill ${email === u.email ? "btn-primary" : "btn-outline-secondary"}`}
+                    onClick={() => fillDemo(u.email)}
+                    disabled={busy}
+                  >
+                    <i className={`bi ${u.icon} me-1`} />
+                    {u.role}
+                  </button>
+              ))}
+            </div>
+          </div>
           <div className="mb-3">
             <label className="form-label">Email</label>
             <input className={`form-control ${errs.email ? "is-invalid" : ""}`} type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" autoComplete="username" />
@@ -95,23 +112,7 @@ export default function Login() {
           {errs.form && <div className="alert alert-danger py-2"><i className="bi bi-exclamation-triangle me-2" />{errs.form}</div>}
           <button className="btn btn-primary w-100 py-2" disabled={busy}>{busy ? <><span className="spinner-border spinner-border-sm me-2" />Signing in…</> : "Sign in"}</button>
 
-          <div className="mt-4">
-            <p className="text-muted small text-center mb-2">Demo logins (click to fill)</p>
-            <div className="d-flex gap-2">
-              {DEMO_USERS.map((u) => (
-                <button
-                  key={u.role}
-                  type="button"
-                  className={`btn btn-sm flex-fill ${email === u.email ? "btn-primary" : "btn-outline-secondary"}`}
-                  onClick={() => fillDemo(u.email)}
-                  disabled={busy}
-                >
-                  <i className={`bi ${u.icon} me-1`} />
-                  {u.role}
-                </button>
-              ))}
-            </div>
-          </div>
+          
         </form>
       </div>
     </div>

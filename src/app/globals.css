@@ -175,6 +175,9 @@ a { text-decoration: none; }
 .form-control:focus, .form-select:focus{background-color: var(--white); border-color: rgba(var(--primary), 1); box-shadow: 0 0 0 .2rem rgba(var(--primary), 0.18);}
 
 .primary-loader{color: rgba(var(--primary), 1);}
+.hl-login-form .demo-tabs{ gap: 5px; padding: 0; border-radius: 10px; }
+.hl-login-form .demo-tabs .btn{background: rgba(var(--primary), 0.08); outline: none; border-color: rgba(var(--primary), 0.12); color: rgba(var(--primary), 1); min-height: 34px;}
+.hl-login-form .demo-tabs .btn.btn-primary{background: rgba(var(--primary), 1); color: var(--white); border-color: rgba(var(--primary), 1);}
 
 
 .btn-primary{--bs-btn-bg: rgba(var(--primary), 1); --bs-btn-border-color: rgba(var(--primary), 1); --bs-btn-hover-bg: rgba(var(--accent), 1); --bs-btn-hover-border-color: rgba(var(--accent), 1); --bs-btn-active-bg: rgba(var(--accent), 1); --bs-btn-active-border-color: rgba(var(--accent), 1); --bs-btn-disabled-bg: rgba(var(--primary), 1); --bs-btn-disabled-border-color: rgba(var(--primary), 1); --bs-btn-color: var(--white); --bs-btn-hover-color: var(--white);}
